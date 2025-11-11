@@ -1,0 +1,57 @@
+<MainScreen>:
+    orientation: "vertical"
+    padding: 20
+    spacing: 10
+
+    Label:
+        text: "[b]Auto Finder Demo v2[/b]"
+        markup: True
+        size_hint_y: None
+        height: 30
+        font_name: "SimHei"  # 新增字体指定
+
+    TextInput:
+        id: target_input
+        hint_text: "输入要查找的文字"
+        size_hint_y: None
+        height: 40
+        font_name: "SimHei"  # 新增字体指定
+
+    BoxLayout:
+        size_hint_y: None
+        height: 40
+        spacing: 10
+
+        Button:
+            text: "保存目标"
+            on_press: root.save_target()
+            font_name: "SimHei"  # 新增字体指定
+
+        Button:
+            text: "开始查找"
+            on_press: root.start_search()
+            font_name: "SimHei"  # 新增字体指定
+
+        Button:
+            text: "停止"
+            on_press: root.stop_search()
+            font_name: "SimHei"  # 新增字体指定
+
+    Label:
+        id: status_label
+        markup: True
+        text: "[color=aaaaaa]等待中...[/color]"
+        size_hint_y: None
+        height: 30
+        font_name: "SimHei"  # 新增字体指定
+
+    ScrollView:
+        do_scroll_x: False
+        Label:
+            id: log_area
+            size_hint_y: None
+            height: self.texture_size[1]
+            text_size: self.width, None
+            text: "日志："
+            markup: True
+            font_name: "SimHei"  # 新增字体指定
